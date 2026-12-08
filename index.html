@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Attendance List Toolkit — 私隱政策與技術支援 | Privacy Policy &amp; Support</title>
+  <meta name="description" content="Attendance List Toolkit 官方私隱政策與技術支援頁面。100% 免費、純本機離線、零廣告的專業點名與出席率管理工具。Official Privacy Policy & Support for Attendance List Toolkit." />
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --card: #ffffff;
+      --text: #1d1d1f;
+      --muted: #6e6e73;
+      --border: #e5e5ea;
+      --accent: #0071e3;
+      --accent-soft: rgba(0, 113, 227, 0.1);
+      --success: #248a3d;
+      --success-soft: rgba(36, 138, 61, 0.1);
+      --radius: 16px;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #000000;
+        --card: #1c1c1e;
+        --text: #f5f5f7;
+        --muted: #a1a1a6;
+        --border: #2c2c2e;
+        --accent: #2997ff;
+        --accent-soft: rgba(41, 151, 255, 0.16);
+        --success: #30d158;
+        --success-soft: rgba(48, 209, 88, 0.15);
+        --shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang HK", "PingFang TC", "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 24px 18px 64px;
+    }
+
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .app-title {
+      margin: 0;
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 18px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .badge.green {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      transition: opacity 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      opacity: 0.8;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .lang-switch button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .lang-switch button.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    section.card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.3rem;
+      font-weight: 700;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h3 {
+      margin: 20px 0 8px;
+      font-size: 1.04rem;
+      font-weight: 650;
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--text);
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    ul {
+      margin: 6px 0 14px;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    .highlight-box {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 14px 0 18px;
+      font-size: 0.95rem;
+    }
+
+    .faq-item {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-item:last-of-type {
+      border-bottom: none;
+    }
+
+    .faq-q {
+      font-weight: 650;
+      margin-bottom: 6px;
+    }
+
+    .contact-box {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .contact-box a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .contact-box a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 600px) {
+      header, section.card {
+        padding: 20px 16px;
+      }
+      .app-title {
+        font-size: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-top">
+        <h1 class="app-title">Attendance List Toolkit</h1>
+        <div class="lang-switch" role="group" aria-label="Language Switcher">
+          <button id="btn-both" class="active" onclick="setLang('both')">雙語 Both</button>
+          <button id="btn-zh" onclick="setLang('zh')">繁體中文</button>
+          <button id="btn-en" onclick="setLang('en')">English</button>
+        </div>
+      </div>
+
+      <p class="muted lang-zh">專為導師、教師與培訓機構設計的純本機離線點名與出席率管理工具。</p>
+      <p class="muted lang-en">A 100% free, offline-first attendance tracking and reporting toolkit for educators and instructors.</p>
+
+      <div class="badges">
+        <span class="badge green">100% Free · 完全免費</span>
+        <span class="badge">Offline Only · 純本機離線</span>
+        <span class="badge">Zero Ads · 零廣告</span>
+        <span class="badge">Zero Data Collection · 零資料收集</span>
+      </div>
+
+      <nav class="nav-bar">
+        <div class="nav-links">
+          <a href="#privacy">私隱政策 / Privacy Policy</a>
+          <a href="#support">技術支援 / Technical Support</a>
+        </div>
+        <span class="muted">生效日期 Effective: 2026-12-08</span>
+      </nav>
+    </header>
+
+    <!-- ==================== PRIVACY POLICY ==================== -->
+    <section id="privacy" class="card">
+      <div class="lang-zh">
+        <h2>私隱政策（Privacy Policy）</h2>
+        <div class="highlight-box">
+          <strong>核心承諾：</strong>Attendance List Toolkit 是一款 <strong>100% 純本機離線運作</strong>的應用程式。我們<strong>不收集、不傳送、不儲存、亦不分享</strong>您的任何個人資料、課程名單、學生姓名或出席紀錄。
+        </div>
+
+        <h3>1. 資料收集與雲端傳輸</h3>
+        <p>本應用程式無須註冊帳號、無須登入，且不包含任何第三方伺服器、廣告 SDK、數據分析追蹤器（Analytics）或內購訂閱服務。您在 App 內建立的所有課程、學生及點名紀錄均只儲存於您的 iPhone 或 iPad 本機。</p>
+
+        <h3>2. 本機資料保護與加密</h3>
+        <ul>
+          <li><strong>檔案級加密：</strong>本機資料庫及暫存報表均套用 iOS 原生檔案保護機制（<code>completeFileProtection</code>），當裝置上鎖時自動加密保護。</li>
+          <li><strong>排除雲端備份：</strong>學生出席紀錄與暫存匯出檔案已標記排除於 iCloud 備份之外，避免敏感教學資料在未經您明確操作下同步至雲端。</li>
+          <li><strong>畫面私隱遮罩：</strong>當 App 切換至背景或多工視窗時，系統會自動套用模糊遮罩，防止他人於切換畫面時窺視學生個人資料。</li>
+        </ul>
+
+        <h3>3. Face ID／Touch ID 與備用 PIN 碼</h3>
+        <p>本應用程式僅使用裝置內建的 <strong>Face ID／Touch ID／裝置密碼</strong>（或於未啟用生物辨識之裝置上提供本機 4 位數備用 PIN 碼）來鎖定與解鎖 App。您的生物辨識資訊完全由 Apple iOS 系統安全晶片（Secure Enclave）處理，本 App 與開發者無法讀取或存取您的臉部或指紋資料；備用 PIN 碼亦僅加密儲存於本機 iOS Keychain。</p>
+
+        <h3>4. 語音點名與藍牙音訊</h3>
+        <p>「自動點名」功能完全採用 iOS 系統內建的本機文字轉語音引擎（<code>AVSpeechSynthesizer</code>）離線朗讀學生姓名，不會將任何文字或語音資料傳送至外部伺服器，亦不會使用麥克風錄音。</p>
+
+        <h3>5. 報表匯出與使用者責任</h3>
+        <p>當您使用匯出功能產生 PDF、CSV 或 Excel（<code>.xlsx</code>）報表時，檔案將於裝置本機生成，並僅在您主動透過 iOS 系統分享面板選擇傳送對象時離開本 App。暫存報表會於刪除相關課程／學生時立即清除，或於逾期後自動刪除。請妥善保管您主動匯出與分享之學生個資檔案。</p>
+
+        <h3>6. 資料刪除與控制權</h3>
+        <p>您對本機資料擁有 100% 控制權。您可隨時於 App 內刪除單一學生或課程、透過鎖定畫面的重置選項清除全部本機資料，或直接解除安裝本應用程式以永久移除所有紀錄。</p>
+      </div>
+
+      <div class="lang-en" style="margin-top: 28px;">
+        <h2>Privacy Policy</h2>
+        <div class="highlight-box">
+          <strong>Our Core Commitment:</strong> Attendance List Toolkit operates <strong>100% offline on your device</strong>. We do <strong>not</strong> collect, transmit, store on external servers, or share any personal data, course lists, student names, or attendance records.
+        </div>
+
+        <h3>1. No Data Collection or Tracking</h3>
+        <p>The app requires no account registration or sign-in, and contains no backend servers, advertising SDKs, third-party analytics, or tracking technologies. All courses, student rosters, and attendance logs remain strictly on your iPhone or iPad.</p>
+
+        <h3>2. On-Device Data Protection</h3>
+        <ul>
+          <li><strong>File Protection:</strong> Local database files and temporary exported reports use Apple's native iOS file protection (<code>completeFileProtection</code>) so data remains encrypted whenever your device is locked.</li>
+          <li><strong>Excluded from Cloud Backups:</strong> Attendance records and temporary export files are excluded from automatic iCloud backups to minimize unintended cloud exposure of student information.</li>
+          <li><strong>App Switcher Privacy Mask:</strong> When the app moves to the background or multitasking view, a privacy blur overlay automatically hides on-screen student records.</li>
+        </ul>
+
+        <h3>3. Face ID, Touch ID &amp; Fallback PIN</h3>
+        <p>Face ID, Touch ID, and device passcode (or an optional 4-digit fallback PIN on devices without biometrics) are used strictly locally to protect access to the app. Biometric authentication is handled entirely by Apple's iOS Secure Enclave; the app and developer never receive or store biometric data. Any fallback PIN is stored locally in the iOS Keychain.</p>
+
+        <h3>4. Offline Voice Roll Call</h3>
+        <p>Voice Roll Call uses Apple's native on-device speech synthesis (<code>AVSpeechSynthesizer</code>) completely offline. No student names are sent over the internet, and the app does not request microphone access or record audio.</p>
+
+        <h3>5. Report Exports &amp; User Responsibility</h3>
+        <p>PDF, CSV, and Excel (<code>.xlsx</code>) reports are generated locally on your device and are only shared when you explicitly choose a destination via the iOS Share Sheet. Temporary export files are purged automatically when related courses/students are deleted or after expiration. Once exported, you are responsible for safeguarding shared files in accordance with your institution's privacy guidelines.</p>
+
+        <h3>6. Data Deletion</h3>
+        <p>You maintain complete control over your data. You can delete individual students or courses at any time, wipe all local data from the lock screen reset option, or uninstall the app to permanently remove all stored data.</p>
+      </div>
+    </section>
+
+    <!-- ==================== TECHNICAL SUPPORT ==================== -->
+    <section id="support" class="card">
+      <div class="lang-zh">
+        <h2>技術支援與常見問題（Technical Support &amp; FAQ）</h2>
+
+        <div class="faq-item">
+          <div class="faq-q">Q1：如何快速體驗 App 的所有功能？</div>
+          <p class="muted">開啟 App 後，在「資料管理」分頁點擊 <strong>「載入範例課程體驗」</strong>，系統會立即建立 2 個代表性範例課程（包含全勤、遲到、病假、事假、曠課、未點名與請假備註），讓您即時測試團體圖表、學生檔案、四語語音點名與報表匯出。體驗完畢後可隨時刪除範例課程。</p>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">Q2：支援多少課程、學生與上課日數？</div>
+          <p class="muted">為確保各款 iPhone 與 iPad 在純離線環境下均保持流暢穩定，系統支援最多 <strong>20 個課程</strong>、每課最多 <strong>80 位學生</strong>，以及每課最多 <strong>365 個上課日</strong>，所有功能 100% 免費使用。</p>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">Q3：語音點名如何切換至藍牙喇叭或 AirPlay 音響？</div>
+          <p class="muted">進入「自動點名」分頁後，點擊右上角的 <strong>音訊輸出（AirPlay／藍牙發射塔）圖示</strong>，即可將點名語音切換至已配對的藍牙揚聲器或 AirPlay 設備。點擊右上角地球圖示可隨時切換 繁（粵語）／简（普通話）／EN（英語）／日（日語）。</p>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">Q4：如果忘記備用 4 位數 PIN 碼怎麼辦？</div>
+          <p class="muted">基於純本機零伺服器私隱設計，開發者無法為您遠端重設 PIN 碼。您可於鎖定畫面點擊「忘記 PIN 碼並清除所有本機資料」以恢復出廠狀態並重新設定新 PIN 碼。</p>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">Q5：系統最低需求為何？</div>
+          <p class="muted">支援執行 <strong>iOS 17.0 / iPadOS 17.0 或以上版本</strong>之 iPhone 與 iPad 裝置。</p>
+        </div>
+      </div>
+
+      <div class="lang-en" style="margin-top: 28px;">
+        <h2>Technical Support &amp; FAQ</h2>
+
+        <div class="faq-item">
+          <div class="faq-q">Q1: How can I quickly preview all features?</div>
+          <p class="muted">On the <strong>Data Management</strong> tab, tap <strong>"Load Sample Course"</strong> to instantly populate 2 representative sample courses covering Present, Late, Sick Leave, Personal Leave, Truant, and Unrecorded statuses—ready for testing charts, voice roll call, and PDF/CSV/Excel exports.</p>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">Q2: What are the app's capacity limits?</div>
+          <p class="muted">To guarantee fast, smooth offline performance across all iPhone and iPad models, the app supports up to <strong>20 courses</strong>, <strong>80 students per course</strong>, and <strong>365 class days per course</strong>—all 100% free with no subscriptions or ads.</p>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">Q3: How do I route Voice Roll Call audio to a Bluetooth speaker or AirPlay?</div>
+          <p class="muted">Open the <strong>Voice Roll Call</strong> tab and tap the <strong>Audio Output (AirPlay / Bluetooth)</strong> icon in the top-right toolbar to select your external speaker. Use the globe button to switch between Cantonese (繁), Mandarin (简), English (EN), and Japanese (日).</p>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">Q4: What if I forget my 4-digit fallback PIN?</div>
+          <p class="muted">Because all data and credentials stay strictly offline on your device, the developer cannot remotely recover your PIN. On the lock screen, tap <strong>"Forgot PIN / Wipe All Local Data"</strong> to reset the app and set a new PIN.</p>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">Q5: What are the system requirements?</div>
+          <p class="muted">Requires an iPhone or iPad running <strong>iOS 17.0 / iPadOS 17.0 or later</strong>.</p>
+        </div>
+      </div>
+
+      <div class="contact-box">
+        <p style="margin-bottom: 6px;">
+          <strong class="lang-zh">聯絡技術支援 / </strong><strong class="lang-en">Contact Support</strong>
+        </p>
+        <p class="muted" style="margin-bottom: 8px;">
+          <span class="lang-zh">如對本應用程式有任何查詢、功能建議或問題回報，歡迎透過電郵與開發者聯絡（一般於 2–3 個工作天內回覆）：</span>
+          <span class="lang-en">For questions, feedback, or bug reports, please contact the developer via email (typical response within 2–3 business days):</span>
+        </p>
+        <p style="margin: 0;">
+          Email: <a href="mailto:rexho.support@gmail.com">rexho.support@gmail.com</a>
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <p style="margin: 0 0 4px;"><strong>Attendance List Toolkit</strong> · Version 1.0</p>
+      <p style="margin: 0;">&copy; 2026 Rex Ho. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <script>
+    function setLang(mode) {
+      const zhEls = document.querySelectorAll('.lang-zh');
+      const enEls = document.querySelectorAll('.lang-en');
+      zhEls.forEach(el => el.classList.toggle('hidden', mode === 'en'));
+      enEls.forEach(el => el.classList.toggle('hidden', mode === 'zh'));
+      document.getElementById('btn-both').classList.toggle('active', mode === 'both');
+      document.getElementById('btn-zh').classList.toggle('active', mode === 'zh');
+      document.getElementById('btn-en').classList.toggle('active', mode === 'en');
+    }
+  </script>
+</body>
+</html>
